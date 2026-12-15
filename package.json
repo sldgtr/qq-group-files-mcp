@@ -1,0 +1,31 @@
+{
+  "name": "qq-group-files-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for browsing and downloading QQ group files via the OneBot v11 HTTP API.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "qq-group-files-mcp": "server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "onebot",
+    "onebot-v11",
+    "qq",
+    "napcat",
+    "group-files"
+  ]
+}
