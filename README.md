@@ -62,7 +62,7 @@ Ready-to-use per-harness templates live under [`adapters/`](adapters). Pick the 
 
 #### DSH
 
-- **Native plugin (recommended):** use the companion repository [`dsh-qq-group-files`](https://github.com/213846132-byte/dsh-qq-group-files) — a standalone, zero-dependency native DSH Cordis plugin that registers the same five `qq_*` tools directly, without an MCP subprocess.
+- **Native plugin (recommended):** use the companion repository [`dsh-qq-group-files`](https://github.com/sldgtr/dsh-qq-group-files) — a standalone, zero-dependency native DSH Cordis plugin that registers the same five `qq_*` tools directly, without an MCP subprocess.
 - **MCP bundle:** [`adapters/dsh/`](adapters/dsh) is a configuration-only `@deepseek-ai/dsh-mcp-client` stdio bundle. Edit `cordis.patch.yml` (`command`, `args`, `env`) and install the folder with DSH `plugin_manager`:
 
 ```text
@@ -216,7 +216,7 @@ node server.mjs
 
 #### DSH
 
-- **原生插件（推荐）：** 使用配套仓库 [`dsh-qq-group-files`](https://github.com/213846132-byte/dsh-qq-group-files)，这是一个独立、零依赖的原生 DSH Cordis 插件，直接注册同样的五个 `qq_*` 工具，不需要拉起 MCP 子进程。
+- **原生插件（推荐）：** 使用配套仓库 [`dsh-qq-group-files`](https://github.com/sldgtr/dsh-qq-group-files)，这是一个独立、零依赖的原生 DSH Cordis 插件，直接注册同样的五个 `qq_*` 工具，不需要拉起 MCP 子进程。
 - **MCP 配置包：** [`adapters/dsh/`](adapters/dsh) 是只含配置的 `@deepseek-ai/dsh-mcp-client` stdio MCP 配置包。修改 `cordis.patch.yml` 里的 `command`、`args`、`env` 后，用 DSH 的 `plugin_manager` 安装该目录：
 
 ```text

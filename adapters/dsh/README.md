@@ -2,7 +2,7 @@
 
 A configuration-only DSH bundle. It inserts the shipped `@deepseek-ai/dsh-mcp-client` plugin as a stdio MCP client for this repository's `server.mjs`; it ships no JavaScript of its own.
 
-> Prefer a native plugin with no MCP process? The companion repository [`dsh-qq-group-files`](https://github.com/213846132-byte/dsh-qq-group-files) is a standalone, zero-dependency native DSH Cordis plugin exposing the same five `qq_*` tools directly through `ctx.tools.register`.
+> Prefer a native plugin with no MCP process? The companion repository [`dsh-qq-group-files`](https://github.com/sldgtr/dsh-qq-group-files) is a standalone, zero-dependency native DSH Cordis plugin exposing the same five `qq_*` tools directly through `ctx.tools.register`.
 
 ## 1. Check Node.js
 
