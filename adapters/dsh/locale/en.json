@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "QQ Group Files MCP",
+    "description": "Connects the local qq-group-files stdio server so the agent can list QQ groups and group files, fetch direct links, and download group files through OneBot v11."
+  }
+}

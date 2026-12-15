@@ -1,0 +1,15 @@
+- insert:
+    - id: qq-group-files-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: qq-group-files
+        transport: stdio
+        # Use "node" when Node.js 18+ is on PATH, or an absolute path to node.exe.
+        command: "node"
+        args:
+          - "C:\\path\\to\\qq-group-files-mcp\\server.mjs"
+        env:
+          ONEBOT_HTTP_URL: "http://127.0.0.1:3000"
+          # ONEBOT_ACCESS_TOKEN: "set-in-your-local-config-only"
+          QQ_FILES_DOWNLOAD_DIR: "C:\\path\\to\\QQGroupFiles"
+        failOnStartupError: true

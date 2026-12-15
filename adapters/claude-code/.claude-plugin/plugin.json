@@ -1,0 +1,9 @@
+{
+  "name": "qq-group-files",
+  "version": "1.0.0",
+  "description": "Browse and download QQ group files through a local OneBot v11 HTTP API.",
+  "author": {
+    "name": "qq-group-files-mcp contributors"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "QQ 群文件 MCP",
+    "description": "连接本机 qq-group-files stdio 服务，通过 OneBot v11 查询 QQ 群与群文件、获取直链并下载群文件。"
+  }
+}

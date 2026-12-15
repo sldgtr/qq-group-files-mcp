@@ -1,0 +1,13 @@
+# Merge into ~/.codex/config.toml (or .codex/config.toml in a project).
+# Replace the placeholder checkout paths with your own.
+
+[mcp_servers.qq-group-files]
+command = "node"
+args = ["C:\\path\\to\\qq-group-files-mcp\\server.mjs"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.qq-group-files.env]
+ONEBOT_HTTP_URL = "http://127.0.0.1:3000"
+# ONEBOT_ACCESS_TOKEN = "set-in-your-local-config-only"
+# QQ_FILES_DOWNLOAD_DIR = "C:\\path\\to\\QQGroupFiles"

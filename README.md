@@ -38,18 +38,18 @@ node server.mjs
 
 ### MCP Client Configuration
 
-Use the generic JSON shape below in any MCP client that accepts stdio server definitions. Replace the path with the absolute path to `server.mjs` on your machine. On Windows, remember to escape backslashes in JSON or use forward slashes.
+Any MCP client that can launch a stdio server can run `server.mjs` with the generic JSON shape below. Replace the placeholder path with the absolute path to `server.mjs` on your machine. On Windows, escape backslashes in JSON or use forward slashes.
 
 ```json
 {
   "mcpServers": {
     "qq-group-files": {
       "command": "node",
-      "args": ["/absolute/path/to/qq-group-files-mcp/server.mjs"],
+      "args": ["C:\\path\\to\\qq-group-files-mcp\\server.mjs"],
       "env": {
         "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
         "ONEBOT_ACCESS_TOKEN": "YOUR_ONEBOT_ACCESS_TOKEN",
-        "QQ_FILES_DOWNLOAD_DIR": "/absolute/path/to/QQGroupFiles"
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
       }
     }
   }
@@ -57,6 +57,72 @@ Use the generic JSON shape below in any MCP client that accepts stdio server def
 ```
 
 If your OneBot instance has no access token, omit `ONEBOT_ACCESS_TOKEN` or set it to an empty string. Keep real tokens in local client configuration or environment variables, never in git.
+
+Ready-to-use per-harness templates live under [`adapters/`](adapters). Pick the section for your harness.
+
+#### DSH
+
+- **Native plugin (recommended):** use the companion repository [`dsh-qq-group-files`](https://github.com/213846132-byte/dsh-qq-group-files) — a standalone, zero-dependency native DSH Cordis plugin that registers the same five `qq_*` tools directly, without an MCP subprocess.
+- **MCP bundle:** [`adapters/dsh/`](adapters/dsh) is a configuration-only `@deepseek-ai/dsh-mcp-client` stdio bundle. Edit `cordis.patch.yml` (`command`, `args`, `env`) and install the folder with DSH `plugin_manager`:
+
+```text
+plugin_manager(action="install_bundle", target="<absolute path to qq-group-files-mcp/adapters/dsh>")
+```
+
+After activation, call tools as `mcp__qq-group-files__qq_health_check()`. See [`adapters/dsh/README.md`](adapters/dsh/README.md) for details and troubleshooting.
+
+#### Codex
+
+Merge [`adapters/codex/config.toml.example`](adapters/codex/config.toml.example) into `~/.codex/config.toml` (or `.codex/config.toml` in a project), and copy [`adapters/codex/SKILL.md`](adapters/codex/SKILL.md) to `~/.codex/skills/qq-group-files/SKILL.md`:
+
+```toml
+[mcp_servers.qq-group-files]
+command = "node"
+args = ["C:\\path\\to\\qq-group-files-mcp\\server.mjs"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.qq-group-files.env]
+ONEBOT_HTTP_URL = "http://127.0.0.1:3000"
+# ONEBOT_ACCESS_TOKEN = "set-in-your-local-config-only"
+# QQ_FILES_DOWNLOAD_DIR = "C:\\path\\to\\QQGroupFiles"
+```
+
+#### Claude Code
+
+[`adapters/claude-code/`](adapters/claude-code) is a Claude Code plugin folder containing `.mcp.json`, `.claude-plugin/plugin.json`, and `skills/qq-group-files/SKILL.md`. Load it directly as a plugin:
+
+```bash
+claude --plugin-dir /absolute/path/to/qq-group-files-mcp/adapters/claude-code
+```
+
+Or copy [`adapters/claude-code/.mcp.json`](adapters/claude-code/.mcp.json) into your project as `.mcp.json` and update the placeholder paths.
+
+#### OpenCode
+
+Merge `mcp.qq-group-files` from [`adapters/opencode/opencode.example.json`](adapters/opencode/opencode.example.json) into your `opencode.json`, and copy [`adapters/opencode/skills/qq-group-files/`](adapters/opencode/skills/qq-group-files) into your OpenCode skills directory (for example `~/.config/opencode/skills/qq-group-files/` or `.opencode/skills/qq-group-files/`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "qq-group-files": {
+      "type": "local",
+      "command": ["node", "C:\\path\\to\\qq-group-files-mcp\\server.mjs"],
+      "environment": {
+        "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
+        "ONEBOT_ACCESS_TOKEN": "",
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
+      },
+      "enabled": true
+    }
+  }
+}
+```
+
+#### Cursor
+
+Merge `mcpServers.qq-group-files` from [`adapters/cursor/mcp.example.json`](adapters/cursor/mcp.example.json) into `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global), replacing the placeholder paths. The shape is the same as the generic JSON above.
 
 ### Environment Variables
 
@@ -126,18 +192,18 @@ node server.mjs
 
 ### MCP 客户端配置示例
 
-下面是一份通用的 stdio 服务 JSON 配置，适用于接受此类格式的 MCP 客户端。请把路径替换为本机 `server.mjs` 的绝对路径；Windows 路径在 JSON 中需要转义反斜杠，或直接改用正斜杠。
+下面是一份通用的 stdio 服务 JSON 配置，适用于接受此类格式的 MCP 客户端。请把占位路径替换为本机 `server.mjs` 的绝对路径；Windows 路径在 JSON 中需要转义反斜杠，或直接改用正斜杠。
 
 ```json
 {
   "mcpServers": {
     "qq-group-files": {
       "command": "node",
-      "args": ["/absolute/path/to/qq-group-files-mcp/server.mjs"],
+      "args": ["C:\\path\\to\\qq-group-files-mcp\\server.mjs"],
       "env": {
         "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
         "ONEBOT_ACCESS_TOKEN": "YOUR_ONEBOT_ACCESS_TOKEN",
-        "QQ_FILES_DOWNLOAD_DIR": "/absolute/path/to/QQGroupFiles"
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
       }
     }
   }
@@ -145,6 +211,72 @@ node server.mjs
 ```
 
 如果 OneBot 没有设置 Access Token，可以省略 `ONEBOT_ACCESS_TOKEN` 或留空。真实 Token 只放在本机客户端配置或环境变量里，不要提交到版本库。
+
+各客户端的现成模板都在 [`adapters/`](adapters) 下，按你使用的客户端选择对应小节。
+
+#### DSH
+
+- **原生插件（推荐）：** 使用配套仓库 [`dsh-qq-group-files`](https://github.com/213846132-byte/dsh-qq-group-files)，这是一个独立、零依赖的原生 DSH Cordis 插件，直接注册同样的五个 `qq_*` 工具，不需要拉起 MCP 子进程。
+- **MCP 配置包：** [`adapters/dsh/`](adapters/dsh) 是只含配置的 `@deepseek-ai/dsh-mcp-client` stdio MCP 配置包。修改 `cordis.patch.yml` 里的 `command`、`args`、`env` 后，用 DSH 的 `plugin_manager` 安装该目录：
+
+```text
+plugin_manager(action="install_bundle", target="<qq-group-files-mcp/adapters/dsh 的绝对路径>")
+```
+
+启用后工具名为 `mcp__qq-group-files__qq_health_check()` 等。详细步骤和排错见 [`adapters/dsh/README.md`](adapters/dsh/README.md)。
+
+#### Codex
+
+把 [`adapters/codex/config.toml.example`](adapters/codex/config.toml.example) 合并到 `~/.codex/config.toml`（或项目内的 `.codex/config.toml`），并把 [`adapters/codex/SKILL.md`](adapters/codex/SKILL.md) 复制到 `~/.codex/skills/qq-group-files/SKILL.md`：
+
+```toml
+[mcp_servers.qq-group-files]
+command = "node"
+args = ["C:\\path\\to\\qq-group-files-mcp\\server.mjs"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.qq-group-files.env]
+ONEBOT_HTTP_URL = "http://127.0.0.1:3000"
+# ONEBOT_ACCESS_TOKEN = "set-in-your-local-config-only"
+# QQ_FILES_DOWNLOAD_DIR = "C:\\path\\to\\QQGroupFiles"
+```
+
+#### Claude Code
+
+[`adapters/claude-code/`](adapters/claude-code) 是一个 Claude Code 插件目录，包含 `.mcp.json`、`.claude-plugin/plugin.json` 和 `skills/qq-group-files/SKILL.md`。可以直接作为插件加载：
+
+```bash
+claude --plugin-dir /absolute/path/to/qq-group-files-mcp/adapters/claude-code
+```
+
+也可以把 [`adapters/claude-code/.mcp.json`](adapters/claude-code/.mcp.json) 复制为项目根目录的 `.mcp.json`，再替换其中的占位路径。
+
+#### OpenCode
+
+把 [`adapters/opencode/opencode.example.json`](adapters/opencode/opencode.example.json) 里的 `mcp.qq-group-files` 合并到你的 `opencode.json`，再把 [`adapters/opencode/skills/qq-group-files/`](adapters/opencode/skills/qq-group-files) 复制到 OpenCode 的技能目录（例如 `~/.config/opencode/skills/qq-group-files/` 或 `.opencode/skills/qq-group-files/`）：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "qq-group-files": {
+      "type": "local",
+      "command": ["node", "C:\\path\\to\\qq-group-files-mcp\\server.mjs"],
+      "environment": {
+        "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
+        "ONEBOT_ACCESS_TOKEN": "",
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
+      },
+      "enabled": true
+    }
+  }
+}
+```
+
+#### Cursor
+
+把 [`adapters/cursor/mcp.example.json`](adapters/cursor/mcp.example.json) 里的 `mcpServers.qq-group-files` 合并到 `.cursor/mcp.json`（项目级）或 `~/.cursor/mcp.json`（全局），并替换占位路径；格式与上面的通用 JSON 相同。
 
 ### 环境变量
 

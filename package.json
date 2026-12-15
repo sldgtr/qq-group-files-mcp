@@ -16,6 +16,7 @@
   },
   "files": [
     "server.mjs",
+    "adapters",
     "README.md",
     "LICENSE"
   ],

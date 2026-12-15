@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "qq-group-files": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:\\path\\to\\qq-group-files-mcp\\server.mjs"
+      ],
+      "environment": {
+        "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
+        "ONEBOT_ACCESS_TOKEN": "",
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
+      },
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@local/qq-group-files-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH MCP bundle that connects the local qq-group-files stdio server.",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

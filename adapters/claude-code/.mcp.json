@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "qq-group-files": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\qq-group-files-mcp\\server.mjs"
+      ],
+      "env": {
+        "ONEBOT_HTTP_URL": "http://127.0.0.1:3000",
+        "ONEBOT_ACCESS_TOKEN": "",
+        "QQ_FILES_DOWNLOAD_DIR": "C:\\path\\to\\QQGroupFiles"
+      }
+    }
+  }
+}
