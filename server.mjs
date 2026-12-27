@@ -10,6 +10,7 @@
  */
 
 import fs from "node:fs";
+import { randomUUID } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
@@ -126,7 +127,9 @@ async function onebotCall(action, params = {}) {
 }
 
 function sanitizeFilename(name) {
-  return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_").trim() || "downloaded_file";
+  const clean = name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_").trim().replace(/[. ]+$/, "");
+  if (!clean) return "downloaded_file";
+  return /^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]) *(?:\.|$)/i.test(clean) ? "_" + clean : clean;
 }
 
 function formatBytes(n) {
@@ -225,11 +228,27 @@ async function handleToolCall(name, args = {}) {
     }
 
     const resp = await fetch(fileUrl, { signal: AbortSignal.timeout(120000) });
-    if (!resp.ok || !resp.body) {
+    // We do not request ranges. A successful 206 may still be only part of a file.
+    if (resp.status !== 200 || !resp.body) {
+      await resp.body?.cancel();
       throw new Error(`下载群文件失败: HTTP ${resp.status}`);
     }
-    await pipeline(Readable.fromWeb(resp.body), fs.createWriteStream(destPath));
-    const stat = fs.statSync(destPath);
+    const tempPath = path.join(destDir, `.qq-download-${randomUUID()}.part`);
+    // Only clean up a file we successfully created. Never unlink the destination.
+    const temp = await fs.promises.open(tempPath, "wx");
+    let stat;
+    try {
+      await pipeline(Readable.fromWeb(resp.body), temp.createWriteStream());
+      stat = await fs.promises.stat(tempPath);
+      await fs.promises.rename(tempPath, destPath);
+    } catch (error) {
+      try {
+        await temp.close();
+      } finally {
+        await fs.promises.rm(tempPath, { force: true });
+      }
+      throw error;
+    }
 
     let extractedDir = null;
     if (args.auto_extract_zip && safeName.toLowerCase().endsWith(".zip")) {
@@ -265,7 +284,11 @@ rl.on("line", async (line) => {
   try {
     req = JSON.parse(line);
   } catch {
-    return;
+    return send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+  }
+  if (!req || typeof req !== "object" || Array.isArray(req) || req.jsonrpc !== "2.0" ||
+      typeof req.method !== "string" || (req.id != null && !["number", "string"].includes(typeof req.id))) {
+    return send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } });
   }
   const { id, method, params } = req;
   // Notifications have no id
